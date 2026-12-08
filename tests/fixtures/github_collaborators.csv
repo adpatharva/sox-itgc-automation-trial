@@ -1,0 +1,4 @@
+github_login,repo,permission
+jdoe,org/repo-a,write
+asmith,org/repo-a,read
+bkhan,org/repo-b,write
