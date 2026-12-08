@@ -1,4 +1,4 @@
 github_login,repo,permission
-jdoe,org/repo-a,write
-asmith,org/repo-a,read
-bkhan,org/repo-b,write
+apandit,org/repo-a,write
+plad,org/repo-a,read
+lilykate,org/repo-b,write
