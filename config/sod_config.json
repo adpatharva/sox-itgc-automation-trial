@@ -1,0 +1,11 @@
+{
+  "control_id": "ITGC-SOD-001",
+  "description": "Developers with GitHub write access must not hold Snowflake production roles",
+  "developer_permissions": ["write", "maintain", "admin"],
+  "prod_roles": ["ARCHRE-DW-READWRITE", "ARCHRE-DW-ADMIN"],
+  "identity_map": {
+    "apandit": "APANDIT",
+    "plad": "PLAD",
+    "lilykate": "LILYKATE"
+  }
+}
