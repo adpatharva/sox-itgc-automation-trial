@@ -1,0 +1,46 @@
+name: Weekly ITGC Evidence
+
+on:
+  workflow_dispatch:                 # Adds the "Run workflow" button
+    inputs:
+      run_mode:
+        description: "dry = sample data; prod = live sources (not wired yet)"
+        type: choice
+        options: [dry, prod]
+        default: dry
+  # Turn the schedule on only once live sources are connected:
+  # schedule:
+  #   - cron: "17 11 * * 1"          # Mondays 11:17 UTC (off the hour on purpose)
+
+permissions: {}                      # Nothing granted by default
+
+jobs:
+  sod-github-snowflake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read                 # Only needs to read the repo
+    env:
+      RUN_MODE: ${{ inputs.run_mode || 'dry' }}
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run ITGC-SOD-001
+        run: python scripts/controls/sod_github_snowflake.py
+
+      - name: Upload evidence bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: itgc-sod-001-${{ github.run_id }}
+          path: evidence/
+          retention-days: 90
